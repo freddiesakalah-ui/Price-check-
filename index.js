@@ -401,7 +401,7 @@ async function upsertShopPriceRecord({
         'Availability': availability,
        // 'Outdated Flag': false, // Omit false on checkbox or verify field type in Prices
        //  'city': locCtx.city,// Deactivate 'city': locCtx.city 011226 :11:34AM
-        'Unit': String(unit || '').trim(),
+        ...(unitArray.length > 0 ? { 'Unit': unitArray } : {}),
         // Do NOT set 'Flavour' directly—it is a Lookup field in Airtable 'Flavour': prodInfo.flavour, 281126 10:34AM
         // Do NOT set 'Brand' directly—it is a Lookup field in Airtable
         'Status': 'Active',

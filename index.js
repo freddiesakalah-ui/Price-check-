@@ -435,9 +435,9 @@ async function upsertShopPriceRecord({
         await base('Prices').update(priceRecordId, commonFields, { typecast: true });
     } else {
         const createdPrice = await base('Prices').create({
-            ...commonFields,
-            'Submission Date': todayDate
-        });
+  ...commonFields,
+  'Submission Date': todayDate
+}, { typecast: true });
         priceRecordId = createdPrice.id;
     }
 

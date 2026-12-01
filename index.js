@@ -405,7 +405,7 @@ async function upsertShopPriceRecord({
         // Do NOT set 'Flavour' directly—it is a Lookup field in Airtable 'Flavour': prodInfo.flavour, 281126 10:34AM
         // Do NOT set 'Brand' directly—it is a Lookup field in Airtable
         'Status': 'Active',
-        'Last Modified': nowIso,
+       // Do NOT set 'Last Modified': nowIso,  011226 12:20PM
         'Price Key': compositeKey,
         'Price Data': JSON.stringify({
             priceUsd: numericPrice,

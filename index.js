@@ -432,7 +432,7 @@ async function upsertShopPriceRecord({
         priceRecordId = currentRec.id;
         previousPrice = Number(currentRec.get('Price USD') ?? 0);
 
-        await base('Prices').update(priceRecordId, commonFields);
+        await base('Prices').update(priceRecordId, commonFields, { typecast: true });
     } else {
         const createdPrice = await base('Prices').create({
             ...commonFields,

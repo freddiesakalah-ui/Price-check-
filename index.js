@@ -267,26 +267,17 @@ async function resolveOrCreateProductRecord({
             maxRecords: 1
         })
         .firstPage();
-
-    if (matches.length > 0) {
+if (matches.length > 0) {
         const rec = matches[0];
         return {
-            id: rec.id,
-            name: rec.get('Product') || cleanName,
-           // Disable the field "size 271126 13:00 " size: cleanSize || rec.get('Size') || '',
-            flavour: cleanFlavour || rec.get('Flavour') || '',
-            brandName: brandInfo.name || ''
-        };
-    }
-
-  return {
             id: rec.id,
             name: rec.get('Product') || cleanName,
             // Disable the field "size 271126 13:00 " size: cleanSize || rec.get('Size') || '',
             flavour: cleanFlavour || rec.get('Flavour') || '',
             brandName: brandInfo.name || ''
         };
-    
+    }
+
     const flavourArray = cleanFlavour
         ? cleanFlavour
             .split(',')
@@ -306,15 +297,11 @@ async function resolveOrCreateProductRecord({
     }
 
     const created = await base('Products').create(fields, { typecast: true });
-    // --- END OF REPLACEMENT (continues into existing return on line 294) ---
 
     return {
         id: created.id,
         name: cleanName,
-    return {
-        id: created.id,
-        name: cleanName,
-       // Disable the field "size 271126 13:00 " size: cleanSize,
+        // Disable the field "size 271126 13:00 " size: cleanSize,
         flavour: cleanFlavour,
         brandName: brandInfo.name || ''
     };
@@ -344,7 +331,6 @@ async function logPriceHistory({
     }
     await base('Price_History').create(fields);
 }
-
 async function upsertShopPriceRecord({
     shopId,
     locationId,

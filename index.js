@@ -385,7 +385,15 @@ async function upsertShopPriceRecord({
 
     const nowIso = new Date().toISOString();
     const todayDate = nowIso.slice(0, 10);
-
+// --- PUT unitArray RIGHT HERE (before const commonFields = {) ---
+    const unitArray = Array.isArray(unit)
+        ? unit.map((item) => String(item || '').trim()).filter(Boolean)
+        : unit
+            ? String(unit)
+                .split(',')
+                .map((item) => item.trim())
+                .filter(Boolean)
+            : [];
     const commonFields = {
         'Shop': [shopId],
         'Product': [prodInfo.id],

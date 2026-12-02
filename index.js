@@ -511,6 +511,53 @@ app.get('/api/shop/products', verifyShopManager, async (req, res) => {
         return res.status(500).json({ success: false, message: 'Failed to load products.' });
     }
 });
+
+app.get('/api/shop/products', verifyShopManager, async (req, res) => {
+    try {
+        const [productRecords, locationRecords, brandRecords] = await Promise.all([
+            base('Products').select({ maxRecords: 200 }).all(),
+            base('Locations').select({ maxRecords: 200 }).all(),
+            base('Brands').select({ maxRecords: 200 }).all().catch(() => [])
+        ]);
+
+        const brandMap = new Map(
+            brandRecords.map((b) => [b.id, b.get('Brand Name') || ''])
+        );
+
+        const products = productRecords
+            .filter((r) => r.get('Active') !== false)
+            .map((r) => {
+                const rawBrand = r.get('Brand (Link)') || r.get('Brand') || '';
+                const brandVal = Array.isArray(rawBrand)
+                    ? (brandMap.get(rawBrand[0]) || rawBrand[0] || '')
+                    : String(rawBrand || '');
+
+                const rawFlavour = r.get('Flavour');
+                const flavourVal = Array.isArray(rawFlavour)
+                    ? rawFlavour.join(', ')
+                    : String(rawFlavour || '');
+
+                return {
+                    id: r.id,
+                    productName: r.get('Product') || '',
+                    brand: brandVal,
+                    size: r.get('Size') || '',
+                    flavour: flavourVal
+                };
+            });
+
+        const locations = locationRecords.map((r) => ({
+            id: r.id,
+            city: r.get('city') || r.get('City') || '',
+            subLocation: r.get('sub_location') || r.get('Sub Location') || ''
+        }));
+
+        return res.json({ success: true, products, locations });
+    } catch (err) {
+        console.error('Error in GET /api/shop/products:', err);
+        return res.status(500).json({ success: false, message: 'Failed to load catalog and locations.' });
+    }
+});
 // =========================================================================
 // 2. EXPRESS & MIDDLEWARE INITIALIZATION
 // =========================================================================

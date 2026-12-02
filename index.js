@@ -15,6 +15,15 @@ const jwt = require('jsonwebtoken');
 
 // 1. Initialize Express App ONCE
 const app = express();
+app.use(cors({
+    origin: [
+        'https://freddiesakalah-ui.github.io',
+        'http://localhost:3000'
+    ],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-key']
+}));
+app.use(express.json({ limit: '10mb' }));
 
 // Added 271126 0123am:::::::::::::::::::::::
 // =========================================================================
@@ -48,17 +57,7 @@ app.get('/api/shops', async (req, res) => {
 
 // 1. POST /api/shop/login - Existing shop login route goes right below this
 
-// Add this middleware configuration
-app.use(cors({
-    origin: [
-        'https://freddiesakalah-ui.github.io',
-        'http://localhost:3000'
-    ],
-   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-   allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-key']
-}));
 
- app.use(express.json());
 
 //added 271126:::::::::::::::::::::::::
 const SHOP_JWT_SECRET = process.env.SHOP_JWT_SECRET || 'change-this-shop-secret-in-render';

@@ -485,7 +485,32 @@ app.post('/api/shop/prices', verifyShopManager, async (req, res) => {
     }
 });
 
+app.get('/api/shop/products', verifyShopManager, async (req, res) => {
+    try {
+        const q = String(req.query.q || req.query.search || '').trim().toLowerCase();
+        const records = await base('Products')
+            .select({
+                maxRecords: 200
+            })
+            .all();
 
+        const products = records
+            .filter((r) => r.get('Active') !== false)
+            .map((r) => ({
+                id: r.id,
+                name: r.get('Product') || '',
+                category: r.get('Category') || '',
+                flavour: r.get('Flavour') || '',
+                brand: r.get('Brand') || ''
+            }))
+            .filter((p) => !q || p.name.toLowerCase().includes(q));
+
+        return res.json({ success: true, products });
+    } catch (err) {
+        console.error('Error loading shop products:', err);
+        return res.status(500).json({ success: false, message: 'Failed to load products.' });
+    }
+});
 // =========================================================================
 // 2. EXPRESS & MIDDLEWARE INITIALIZATION
 // =========================================================================
